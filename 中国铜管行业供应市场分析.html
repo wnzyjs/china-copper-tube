@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国铜管行业供应市场分析</title>
+  <style>
+    :root {
+      --bg: #f3ece4;
+      --panel: rgba(255, 250, 244, 0.86);
+      --panel-strong: #fffaf5;
+      --surface: rgba(255, 255, 255, 0.72);
+      --ink: #251911;
+      --muted: #6f5d4f;
+      --line: rgba(132, 92, 57, 0.16);
+      --accent: #b76132;
+      --accent-2: #d19f3a;
+      --accent-deep: #87401f;
+      --teal: #2f6666;
+      --shadow: 0 20px 60px rgba(90, 57, 32, 0.13);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(209, 159, 58, 0.18), transparent 25%),
+        radial-gradient(circle at 100% 0%, rgba(183, 97, 50, 0.18), transparent 28%),
+        linear-gradient(180deg, #f7f0e8 0%, #f3ece4 42%, #eee1d2 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+      line-height: 1.15;
+    }
+    p { margin: 0 0 14px; }
+
+    .page {
+      width: min(var(--max), calc(100vw - 28px));
+      margin: 0 auto;
+      padding: 18px 0 64px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      margin-bottom: 18px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(45, 29, 19, 0.74);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff3e5;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--accent-2), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 243, 229, 0.72);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: rgba(255, 243, 229, 0.78);
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: #fff6ee;
+      background: rgba(255, 248, 240, 0.12);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      padding: 42px 38px 34px;
+      color: #fff5ea;
+      background:
+        linear-gradient(135deg, rgba(31, 21, 14, 0.96), rgba(95, 58, 31, 0.94)),
+        linear-gradient(135deg, #26170f, #754425);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      top: -100px;
+      background: radial-gradient(circle, rgba(255, 209, 158, 0.28), transparent 62%);
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      left: -70px;
+      bottom: -90px;
+      background: radial-gradient(circle, rgba(209, 159, 58, 0.18), transparent 62%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: #ffd5ac;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.4vw, 62px);
+      max-width: 920px;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy {
+      max-width: 880px;
+      font-size: 16px;
+      color: rgba(255, 245, 234, 0.9);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 240, 224, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 247, 239, 0.08);
+      color: #fff0df;
+      font-size: 13px;
+    }
+
+    .headline-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card,
+    .spotlight {
+      background: rgba(255, 251, 246, 0.92);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .stat-card {
+      padding: 18px;
+    }
+
+    .stat-card .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 700;
+      color: var(--accent-deep);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .spotlight {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .spotlight h3 {
+      font-size: 20px;
+      color: var(--accent-deep);
+    }
+
+    .spotlight-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(241, 219, 199, 0.42);
+      border: 1px solid rgba(183, 97, 50, 0.1);
+      font-size: 14px;
+    }
+
+    .content {
+      display: grid;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .section {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    }
+
+    h2 { font-size: 30px; }
+    h3 { font-size: 20px; margin: 0; }
+
+    .section-intro {
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .quick-actions,
+    .tab-row,
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ghost-btn,
+    .tab-btn,
+    .filter-btn {
+      appearance: none;
+      border: 1px solid rgba(132, 92, 57, 0.14);
+      background: rgba(255,255,255,0.55);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .ghost-btn:hover,
+    .tab-btn:hover,
+    .filter-btn:hover {
+      border-color: rgba(183, 97, 50, 0.28);
+      color: var(--accent-deep);
+    }
+
+    .tab-btn.active,
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(209, 159, 58, 0.18), rgba(183, 97, 50, 0.14));
+      color: var(--accent-deep);
+      border-color: rgba(183, 97, 50, 0.24);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(132, 92, 57, 0.14);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(132, 92, 57, 0.12);
+      background: var(--panel-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(132, 92, 57, 0.1);
+    }
+
+    th {
+      background: rgba(183, 97, 50, 0.08);
+      color: var(--accent-deep);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .chart-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bar-group { display: grid; gap: 14px; }
+
+    .bar-item { display: grid; gap: 8px; }
+
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .track {
+      height: 12px;
+      border-radius: 999px;
+      background: #ebddd0;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      width: 0;
+      transition: width 900ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .tab-panels .tab-panel { display: none; }
+    .tab-panels .tab-panel.active { display: block; }
+
+    .cards-3,
+    .cards-2 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .insight-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(241, 219, 199, 0.35), rgba(255, 253, 249, 0.95));
+      border: 1px solid rgba(183, 97, 50, 0.1);
+    }
+
+    .insight-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent-deep);
+      font-size: 15px;
+    }
+
+    .supplier-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap input {
+      width: min(300px, 100%);
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(132, 92, 57, 0.14);
+      background: rgba(255,255,255,0.7);
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: rgba(183, 97, 50, 0.35);
+      box-shadow: 0 0 0 4px rgba(183, 97, 50, 0.08);
+    }
+
+    .supplier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .directory-wrap {
+      margin-top: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .directory-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .directory-head p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(183, 97, 50, 0.09);
+      color: var(--accent-deep);
+      border: 1px solid rgba(183, 97, 50, 0.12);
+      font-size: 12px;
+    }
+
+    .supplier-card {
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,250,245,0.95));
+      border: 1px solid rgba(132, 92, 57, 0.14);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .supplier-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(92, 55, 29, 0.12);
+      border-color: rgba(183, 97, 50, 0.24);
+    }
+
+    .supplier-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .supplier-tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(47, 102, 102, 0.1);
+      color: var(--teal);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .supplier-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .supplier-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .supplier-kpis span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(132, 92, 57, 0.12);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .swot-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(132, 92, 57, 0.12);
+      background: rgba(255,255,255,0.58);
+      font: inherit;
+      color: var(--accent-deep);
+      cursor: pointer;
+    }
+
+    .swot-toggle span:last-child {
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .supplier-card.open .swot-toggle span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .swot-body {
+      display: none;
+      padding-top: 12px;
+    }
+
+    .supplier-card.open .swot-body {
+      display: grid;
+      gap: 10px;
+    }
+
+    .swot-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(241, 219, 199, 0.34);
+      border: 1px solid rgba(183, 97, 50, 0.1);
+      font-size: 14px;
+    }
+
+    .swot-item b { color: var(--accent-deep); }
+
+    .supplier-hidden { display: none; }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(47, 102, 102, 0.08);
+      color: var(--teal);
+      border: 1px solid rgba(47, 102, 102, 0.12);
+      font-size: 13px;
+    }
+
+    .sources {
+      columns: 2;
+      column-gap: 28px;
+      font-size: 14px;
+    }
+
+    .sources li {
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 1100px) {
+      .headline-grid,
+      .dashboard,
+      .cards-3,
+      .cards-2,
+      .supplier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(calc(100vw - 18px), var(--max)); }
+      .topbar-inner,
+      .hero,
+      .section { border-radius: 22px; }
+      .hero,
+      .section { padding: 22px 18px; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .sources { columns: 1; }
+      .search-wrap input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">Cu</div>
+          <div class="brand-text">
+            <div class="brand-title">中国铜管行业供应市场分析</div>
+            <div class="brand-sub">Interactive Market Showcase</div>
+          </div>
+        </div>
+        <nav class="nav" id="nav">
+          <a href="#hero">概览</a>
+          <a href="#market">市场体量</a>
+          <a href="#application">应用结构</a>
+          <a href="#concentration">集中度</a>
+          <a href="#suppliers">供应商</a>
+          <a href="#sources">来源</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="eyebrow">Supply Market Showcase</div>
+      <h1>中国铜管行业供应市场分析</h1>
+      <div class="hero-copy">
+        <p>这是一份更接近正式官网专题页的交互版展示，面向采购、供应链、行业研究和管理层汇报场景，聚焦中国铜管行业的总体供给能力、应用结构、头部供应商格局与采购判断。</p>
+        <p>分析基准年采用 <strong>2024 年</strong>，并在企业产能部分补充到 <strong>2025-2026 年最新公开进展</strong>，以同时反映最近完整市场年和最新产能状态。</p>
+      </div>
+      <div class="hero-meta">
+        <span class="chip">更新日期：2026-04-30</span>
+        <span class="chip">口径：公开披露 + 采购视角估算</span>
+        <span class="chip">形式：单文件静态网页，可本地直接打开</span>
+      </div>
+
+      <div class="headline-grid">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="label">2024 中国铜管产量</div>
+            <div class="value" data-count="236">236 万吨</div>
+            <div class="hint">同比增长 5.4%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">2024 表观消费量</div>
+            <div class="value" data-count="211.17">211.17 万吨</div>
+            <div class="hint">同比增长 3.83%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">空调应用占比</div>
+            <div class="value" data-count="78">78%</div>
+            <div class="hint">行业主战场</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">头部 4 家影响力估算</div>
+            <div class="value" data-count="60">60%+</div>
+            <div class="hint">按公开产能/产量口径</div>
+          </div>
+        </div>
+          <div class="spotlight">
+            <h3>三条主线</h3>
+          <div class="spotlight-item">供给总体充足，行业更像效率竞争型市场，而不是供给稀缺型市场。</div>
+          <div class="spotlight-item">空调和家电制冷仍决定行业景气度，但高附加值应用正在重塑利润结构。</div>
+          <div class="spotlight-item">海亮、金龙、金田、精艺构成第一梯队，采购上更适合“龙头主供 + 区域备份”。</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <section class="section" id="market">
+        <div class="section-head">
+          <div>
+            <div class="section-title"><h2>整体供应市场体量</h2></div>
+            <p class="section-intro">中国铜管行业目前仍是全球最大的生产与供应中心。市场不缺产能，缺的是低成本、稳交期、高一致性和全球配套能力。</p>
+          </div>
+          <div class="quick-actions">
+            <button class="ghost-btn" data-jump="#application">查看应用结构</button>
+            <button class="ghost-btn" data-jump="#suppliers">查看供应商</button>
+          </div>
+        </div>
+
+        <div class="dashboard">
+          <div class="panel table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>指标</th>
+                  <th>2024 年</th>
+                  <th>同比</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>中国铜管产量</td><td>236 万吨</td><td>5.4%</td><td>行业总供给能力的实际产出端口径</td></tr>
+                <tr><td>中国铜管消费量</td><td>211.17 万吨</td><td>3.83%</td><td>表观需求规模</td></tr>
+                <tr><td>进口量</td><td>1.52 万吨</td><td>47.57%</td><td>绝对量仍小</td></tr>
+                <tr><td>出口量</td><td>26.35 万吨</td><td>21.71%</td><td>出口韧性较强</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel chart-card">
+            <h3>供需关系速览</h3>
+            <div class="bar-group">
+              <div class="bar-item">
+                <div class="bar-top"><span>产量</span><span>236 万吨</span></div>
+                <div class="track"><div class="fill" data-width="100"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>消费量</span><span>211.17 万吨</span></div>
+                <div class="track"><div class="fill" data-width="89.5"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-top"><span>出口量</span><span>26.35 万吨</span></div>
+                <div class="track"><div class="fill" data-width="11.2"></div></div>
+              </div>
+            </div>
+            <div class="pill-note">市场价值量估算：按“铜价 + 加工费”模型，中国铜管国内供应市场销售额大致位于 1700-1850 亿元区间。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="application">
+        <div class="section-head">
+          <div>
+            <div class="section-title"><h2>细分应用供应结构</h2></div>
+            <p class="section-intro">公开资料显示，2023 年中国铜管在空调领域需求占比 78%，2024 年 90% 以上应用于家电制冷行业。空调仍是行业绝对主场。</p>
+          </div>
+          <div class="tab-row" role="tablist" aria-label="应用结构切换">
+            <button class="tab-btn active" data-tab="app-1">一级结构</button>
+            <button class="tab-btn" data-tab="app-2">二级场景</button>
+            <button class="tab-btn" data-tab="app-3">采购解读</button>
+          </div>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel active" id="app-1">
+            <div class="dashboard">
+              <div class="panel table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>一级应用</th><th>占比/口径</th><th>对应体量</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>空调</td><td>78%</td><td>164.71 万吨</td></tr>
+                    <tr><td>其他家电制冷 + 非空调应用</td><td>22%</td><td>46.46 万吨</td></tr>
+                    <tr><td>家电制冷总计</td><td>90%+</td><td>约 190 万吨以上</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel chart-card">
+                <h3>一级应用占比</h3>
+                <div class="bar-group">
+                  <div class="bar-item">
+                    <div class="bar-top"><span>空调</span><span>78%</span></div>
+                    <div class="track"><div class="fill" data-width="78"></div></div>
+                  </div>
+                  <div class="bar-item">
+                    <div class="bar-top"><span>家电制冷总计</span><span>90%+</span></div>
+                    <div class="track"><div class="fill" data-width="92"></div></div>
+                  </div>
+                  <div class="bar-item">
+                    <div class="bar-top"><span>非空调应用</span><span>22%</span></div>
+                    <div class="track"><div class="fill" data-width="22"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="app-2">
+            <div class="panel table-wrap">
+              <table>
+                <thead>
+                  <tr><th>二级应用</th><th>2024 年估算体量</th><th>估算逻辑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>家用/商用空调</td><td>160-170 万吨</td><td>以 78% 占比为核心锚点</td></tr>
+                  <tr><td>冰箱、冰柜、冷链、商用制冷</td><td>12-16 万吨</td><td>家电制冷总量超过 90%，扣除空调后推算</td></tr>
+                  <tr><td>建筑水暖、给排水、燃气、壁挂炉</td><td>10-15 万吨</td><td>多家头部厂商将铜水管、燃气管列为重点非制冷产品</td></tr>
+                  <tr><td>工业换热、船舶、海工、医疗</td><td>8-12 万吨</td><td>金龙、宏泰、海亮等均覆盖该类应用</td></tr>
+                  <tr><td>电子散热、通讯、AI/服务器液冷相关铜管</td><td>3-6 万吨</td><td>当前体量不大，但成长速度快</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="app-3">
+            <div class="cards-3">
+              <div class="insight-card">
+                <strong>空调决定行业景气</strong>
+                标准空调管仍是吨位最大、加工费竞争最激烈的细分市场。
+              </div>
+              <div class="insight-card">
+                <strong>非空调应用更看利润</strong>
+                冷链、工业换热、医疗和电子散热等场景占比不高，但利润率通常更友好。
+              </div>
+              <div class="insight-card">
+                <strong>新增长点来自热管理</strong>
+                AI 液冷、数据中心和新能源热管理正在成为头部铜管厂重点布局方向。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="concentration">
+        <div class="section-head">
+          <div>
+            <div class="section-title"><h2>供应商集中度与产品结构</h2></div>
+            <p class="section-intro">上市龙头已经显著主导全国铜管供给。加入金龙精密铜管集团后，第一梯队对供给的影响力进一步放大。</p>
+          </div>
+          <div class="tab-row" role="tablist" aria-label="集中度切换">
+            <button class="tab-btn active" data-tab="conc-1">集中度</button>
+            <button class="tab-btn" data-tab="conc-2">产品结构</button>
+          </div>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel active" id="conc-1">
+            <div class="dashboard">
+              <div class="panel chart-card">
+                <h3>头部影响力判断</h3>
+                <div class="bar-group">
+                  <div class="bar-item">
+                    <div class="bar-top"><span>海亮 + 金田 + 精艺</span><span>37%</span></div>
+                    <div class="track"><div class="fill" data-width="37"></div></div>
+                  </div>
+                  <div class="bar-item">
+                    <div class="bar-top"><span>加入金龙后的第一梯队估算</span><span>60%+</span></div>
+                    <div class="track"><div class="fill" data-width="62"></div></div>
+                  </div>
+                  <div class="bar-item">
+                    <div class="bar-top"><span>上市三家年化产量占比参考</span><span>43.6%</span></div>
+                    <div class="track"><div class="fill" data-width="43.6"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cards-2">
+                <div class="insight-card">
+                  <strong>CR3 已高</strong>
+                  海亮、金田、精艺三家上市公司合计铜管加工能力已占全国总产能 37%。
+                </div>
+                <div class="insight-card">
+                  <strong>CR4/CR5 更高</strong>
+                  第一梯队具备全国供货、多工艺覆盖和跨区域调拨能力，更适合大客户框架合作。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="conc-2">
+            <div class="dashboard">
+              <div class="panel table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>产品类别</th><th>2024 年产量</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>紫铜管合计</td><td>223.8 万吨</td></tr>
+                    <tr><td>内螺纹铜管</td><td>89.0 万吨</td></tr>
+                    <tr><td>外翅片管</td><td>6.8 万吨</td></tr>
+                    <tr><td>光管及其他</td><td>128.0 万吨</td></tr>
+                    <tr><td>合金管合计</td><td>12.2 万吨</td></tr>
+                    <tr><td>其中：黄铜管</td><td>8.1 万吨</td></tr>
+                    <tr><td>其中：白铜管</td><td>3.5 万吨</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cards-3">
+                <div class="insight-card">
+                  <strong>内螺纹铜管</strong>
+                  是空调换热器核心产品，最能体现工艺稳定性与规模制造能力。
+                </div>
+                <div class="insight-card">
+                  <strong>光管及其他</strong>
+                  覆盖制冷、水暖、工业与深加工，是中小厂仍有生存空间的主带。
+                </div>
+                <div class="insight-card">
+                  <strong>黄铜 / 白铜管</strong>
+                  体量不大，但在海工、船舶和耐蚀场景中附加值更高。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="suppliers">
+        <div class="section-head">
+          <div>
+            <div class="section-title"><h2>主要供应商与 SWOT</h2></div>
+            <p class="section-intro">下面这部分做成了更像官网专题页的交互区：上半部分是重点分析供应商，可按类型筛选、按公司名搜索并展开 SWOT；下半部分补齐了更完整的行业供应商目录。</p>
+          </div>
+        </div>
+
+        <div class="supplier-tools">
+          <div class="filter-row" id="filters">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="global">全球化龙头</button>
+            <button class="filter-btn" data-filter="integrated">综合加工平台</button>
+            <button class="filter-btn" data-filter="regional">区域型供应商</button>
+            <button class="filter-btn" data-filter="state">国资背景</button>
+          </div>
+          <div class="search-wrap">
+            <input id="supplierSearch" type="search" placeholder="搜索供应商，例如 海亮 / 金田 / 金龙">
+          </div>
+        </div>
+
+        <div class="supplier-grid" id="supplierGrid">
+          <article class="supplier-card" data-type="global integrated" data-name="海亮股份">
+            <div class="supplier-top">
+              <div>
+                <h3>海亮股份</h3>
+              <div class="supplier-desc">全球化程度最高的中国铜管企业之一，全球多基地布局，适合大型整机客户和海外本地化交付需求。</div>
+              </div>
+              <div class="supplier-tag">全球化龙头</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>铜管产能：92 万吨</span>
+              <span>2024 营收：875.45 亿元</span>
+              <span>生产地：中外多基地</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 规模最大、全球布点最全、产品组合丰富，能同时服务中国家电龙头和海外工厂客户。</div>
+              <div class="swot-item"><b>W</b> 管理复杂度高，资金占用与利润承压，标准空调管业务仍受加工费竞争拖累。</div>
+              <div class="swot-item"><b>O</b> 海外家电产能转移、冷链升级和 AI 液冷散热会继续抬升其高附加值产品空间。</div>
+              <div class="swot-item"><b>T</b> 铜价、汇率、贸易壁垒和头部客户持续压价，都会削弱规模优势的利润转化。</div>
+            </div>
+          </article>
+
+          <article class="supplier-card" data-type="integrated" data-name="金龙精密铜管集团">
+            <div class="supplier-top">
+              <div>
+                <h3>金龙精密铜管集团</h3>
+                <div class="supplier-desc">中国铜管行业最具代表性的传统龙头之一，产品覆盖制冷、医疗、船舶、海工、异型管等多个高附加值场景。</div>
+              </div>
+              <div class="supplier-tag">产品线最深</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>铜管材产能：65 万吨</span>
+              <span>营收参考：486.75 亿元</span>
+              <span>生产地：重庆、珠海、新乡、太仓等</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 铜管产品线完整，非制冷应用积累深，适合承接多规格、多场景订单。</div>
+              <div class="swot-item"><b>W</b> 非上市导致财务透明度偏低，全球资本平台和品牌可见度弱于海亮。</div>
+              <div class="swot-item"><b>O</b> 医疗、海工、建筑给排水和电子散热等高端细分应用有望拉高盈利结构。</div>
+              <div class="swot-item"><b>T</b> 空调主业若走弱仍会形成拖累，同时高端客户争夺会被海亮、金田持续加压。</div>
+            </div>
+          </article>
+
+          <article class="supplier-card" data-type="global integrated" data-name="金田股份">
+            <div class="supplier-top">
+              <div>
+                <h3>金田股份</h3>
+              <div class="supplier-desc">综合铜加工平台型龙头，铜管并非唯一核心业务，但在海外建厂、热管理材料和 AI 散热延伸上协同能力很强。</div>
+              </div>
+              <div class="supplier-tag">综合加工平台</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>2024H1 铜管产量：13.5 万吨</span>
+              <span>2024 营收：1241.61 亿元</span>
+              <span>泰国新增：8 万吨项目</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 棒、管、板、带、线齐全，适合一站式采购客户，国际化推进速度快。</div>
+              <div class="swot-item"><b>W</b> 铜管业务口径不如海亮、金龙清晰，集团资源可能优先向其他高成长板块倾斜。</div>
+              <div class="swot-item"><b>O</b> 泰国项目、液冷散热和新能源热管理为铜管业务带来新增量。</div>
+              <div class="swot-item"><b>T</b> 新项目若爬坡慢于预期，折旧和运营成本会先行释放。</div>
+            </div>
+          </article>
+
+          <article class="supplier-card" data-type="regional" data-name="精艺股份">
+            <div class="supplier-top">
+              <div>
+                <h3>精艺股份</h3>
+              <div class="supplier-desc">典型的区域型强势铜管企业，珠三角配套优势突出，更适合快响应、中高规格和深加工类订单。</div>
+              </div>
+              <div class="supplier-tag">区域型供应商</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>铜管产能：约 7 万吨</span>
+              <span>2024 营收：37.54 亿元</span>
+              <span>生产地：顺德、芜湖</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 靠近家电产业群，客户关系深，响应速度快，自主装备与工艺能力较强。</div>
+              <div class="swot-item"><b>W</b> 规模和资金实力弱于第一梯队，区域集中度高，海外能力有限。</div>
+              <div class="swot-item"><b>O</b> 通过深加工、部件化和定制化可提升单吨附加值。</div>
+              <div class="swot-item"><b>T</b> 当头部企业以价格抢单时，利润空间容易被快速压缩。</div>
+            </div>
+          </article>
+
+          <article class="supplier-card" data-type="state" data-name="江西江铜龙昌精密铜管">
+            <div class="supplier-top">
+              <div>
+                <h3>江西江铜龙昌精密铜管</h3>
+                <div class="supplier-desc">国资背景明显，制冷铜管能力成熟，偏稳健型供应商，适合重视资质、供应安全和体系稳定的客户。</div>
+              </div>
+              <div class="supplier-tag">国资背景</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>年产能：9 万吨</span>
+              <span>营收参考：28.46 亿元</span>
+              <span>生产地：南昌</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 背靠江铜体系，原料、信用和产业协同能力强，绿色工厂资质友好。</div>
+              <div class="swot-item"><b>W</b> 市场影响力和产品外延广度不及海亮、金龙，海外布局偏弱。</div>
+              <div class="swot-item"><b>O</b> 可借助江铜体系强化多品类协同，并受益于供应链安全诉求提升。</div>
+              <div class="swot-item"><b>T</b> 标准制冷铜管竞争激烈，客户若持续向更大龙头集中采购，其份额可能承压。</div>
+            </div>
+          </article>
+
+          <article class="supplier-card" data-type="regional" data-name="青岛宏泰铜业">
+            <div class="supplier-top">
+              <div>
+                <h3>青岛宏泰铜业</h3>
+                <div class="supplier-desc">区域型专业铜管厂，产品覆盖制冷、暖通、水管和医用等场景，适合作为北方区域和非标类订单的补充供应商。</div>
+              </div>
+              <div class="supplier-tag">区域型供应商</div>
+            </div>
+            <div class="supplier-kpis">
+              <span>产能口径：2-5 万吨</span>
+              <span>公开营收：未见近年披露</span>
+              <span>生产地：青岛平度</span>
+            </div>
+            <button class="swot-toggle" type="button"><span>查看 SWOT</span><span>+</span></button>
+            <div class="swot-body">
+              <div class="swot-item"><b>S</b> 产品线较全，区域渗透深，更容易承接中小批量和快速定制订单。</div>
+              <div class="swot-item"><b>W</b> 规模、原料议价和全国品牌影响力有限，公开信息规范度一般。</div>
+              <div class="swot-item"><b>O</b> 可在北方工程市场、医用铜管和水暖管等细分领域建立差异化。</div>
+              <div class="swot-item"><b>T</b> 头部企业若下沉区域市场，宏泰利润空间会明显受压。</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="directory-wrap">
+          <div class="directory-head">
+            <div>
+              <h3>前30主流供应商池</h3>
+              <p>以下目录按 2024 年 SMM 优质“金管家”供应商十强、中国铜管材十强、空调铜管品牌榜、公司官网披露的核心供货实体综合整理。需要特别说明的是，公开市场缺少统一、实时、可审计的 CR30 排名，因此这里更适合作为采购视角的“前30主流供应商池”，不等同于严格市场份额排序。</p>
+            </div>
+            <div class="badge">目录口径：十强名单 + 品牌榜 + 核心供货实体</div>
+          </div>
+
+          <div class="panel table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>序号</th>
+                  <th>公司</th>
+                  <th>分类</th>
+                  <th>主要区域/基地</th>
+                  <th>页面状态</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>浙江海亮股份有限公司</td>
+                  <td>全球化龙头</td>
+                  <td>浙江及海外多基地</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>中国铜管核心龙头之一</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>金龙精密铜管集团股份有限公司</td>
+                  <td>传统龙头</td>
+                  <td>重庆、珠海、新乡、太仓等</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>产品线覆盖面深</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>宁波金田铜业（集团）股份有限公司</td>
+                  <td>综合加工平台</td>
+                  <td>宁波、江苏、广东、海外</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>铜管为重要板块</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>广东精艺金属股份有限公司</td>
+                  <td>上市铜管企业</td>
+                  <td>佛山、芜湖</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>华南/华东区域强势供应商</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>江西江铜龙昌精密铜管有限公司</td>
+                  <td>国资背景</td>
+                  <td>江西南昌</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>制冷铜管稳定供应商</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>青岛宏泰铜业有限公司</td>
+                  <td>区域型供应商</td>
+                  <td>山东青岛平度</td>
+                  <td>已纳入重点 SWOT</td>
+                  <td>工程与非标品类较全</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>江苏萃隆精密铜管股份有限公司</td>
+                  <td>中国铜管材十强</td>
+                  <td>江苏常熟</td>
+                  <td>已纳入前30目录</td>
+                  <td>换热翅片管领域代表厂商</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>江西耐乐铜业有限公司</td>
+                  <td>专精特新供应商</td>
+                  <td>江西</td>
+                  <td>已纳入前30目录</td>
+                  <td>无氧铜管、热管与制冷铜管覆盖较全</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>佛山市华鸿铜管有限公司</td>
+                  <td>区域型供应商</td>
+                  <td>广东佛山</td>
+                  <td>已纳入前30目录</td>
+                  <td>华南知名铜管品牌</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>常州润来科技有限公司</td>
+                  <td>扩展供应商</td>
+                  <td>江苏常州</td>
+                  <td>已纳入前30目录</td>
+                  <td>2024 SMM 十强入选企业</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>桂林漓佳金属有限责任公司</td>
+                  <td>扩展供应商</td>
+                  <td>广西桂林</td>
+                  <td>已纳入前30目录</td>
+                  <td>黄铜管、白铜管、异型管覆盖较深</td>
+                </tr>
+                <tr>
+                  <td>12</td>
+                  <td>河北中佳新材料有限公司</td>
+                  <td>扩展供应商</td>
+                  <td>河北</td>
+                  <td>已纳入前30目录</td>
+                  <td>2024 SMM 十强入选企业</td>
+                </tr>
+                <tr>
+                  <td>13</td>
+                  <td>河南七星铜业有限公司</td>
+                  <td>扩展供应商</td>
+                  <td>河南</td>
+                  <td>已纳入前30目录</td>
+                  <td>官网披露年产各类铜材 10 万吨以上</td>
+                </tr>
+                <tr>
+                  <td>14</td>
+                  <td>芜湖龙兴合金股份有限公司</td>
+                  <td>扩展供应商</td>
+                  <td>安徽芜湖</td>
+                  <td>已纳入前30目录</td>
+                  <td>2024 SMM 十强入选企业</td>
+                </tr>
+                <tr>
+                  <td>15</td>
+                  <td>上虞市强峰铜业有限公司</td>
+                  <td>区域型供应商</td>
+                  <td>浙江绍兴上虞</td>
+                  <td>已纳入前30目录</td>
+                  <td>主营铜管、螺纹管、制冷配件</td>
+                </tr>
+                <tr>
+                  <td>16</td>
+                  <td>宁波金田铜管有限公司</td>
+                  <td>金田体系核心实体</td>
+                  <td>宁波、江苏、越南</td>
+                  <td>已纳入前30目录</td>
+                  <td>金田集团面向铜管市场的核心平台</td>
+                </tr>
+                <tr>
+                  <td>17</td>
+                  <td>江苏兴荣铜业有限公司</td>
+                  <td>金田体系核心实体</td>
+                  <td>江苏常州金坛</td>
+                  <td>已纳入前30目录</td>
+                  <td>年产能 7 万吨，金田江苏精密铜管基地</td>
+                </tr>
+                <tr>
+                  <td>18</td>
+                  <td>上海龙阳精密复合铜管有限公司</td>
+                  <td>金龙体系核心实体</td>
+                  <td>上海</td>
+                  <td>已纳入前30目录</td>
+                  <td>年产精密铜管能力 5 万吨的经典供货实体</td>
+                </tr>
+                <tr>
+                  <td>19</td>
+                  <td>广东龙丰精密铜管有限公司</td>
+                  <td>金龙体系核心实体</td>
+                  <td>广东珠海</td>
+                  <td>已纳入前30目录</td>
+                  <td>金龙体系重要华南制冷铜管基地</td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td>重庆龙煜精密铜管有限公司</td>
+                  <td>金龙体系核心实体</td>
+                  <td>重庆江津双福</td>
+                  <td>已纳入前30目录</td>
+                  <td>年产精密铜管 6 万吨，西南区域影响力强</td>
+                </tr>
+                <tr>
+                  <td>21</td>
+                  <td>顺德区精艺万希铜业有限公司</td>
+                  <td>精艺体系核心实体</td>
+                  <td>广东顺德</td>
+                  <td>已纳入前30目录</td>
+                  <td>年产能超 6 万吨，精艺铜管主基地</td>
+                </tr>
+                <tr>
+                  <td>22</td>
+                  <td>芜湖精艺铜业有限公司</td>
+                  <td>精艺体系核心实体</td>
+                  <td>安徽芜湖</td>
+                  <td>已纳入前30目录</td>
+                  <td>年产能超 4 万吨，华东地区标杆基地</td>
+                </tr>
+                <tr>
+                  <td>23</td>
+                  <td>顺德区马龙精艺铜业</td>
+                  <td>精艺体系关联实体</td>
+                  <td>广东顺德</td>
+                  <td>已纳入前30目录</td>
+                  <td>以铜杆/线材为主，作为精艺体系补充呈现</td>
+                </tr>
+                <tr>
+                  <td>24</td>
+                  <td>青岛宏泰精密铜管有限公司</td>
+                  <td>宏泰体系核心实体</td>
+                  <td>山东青岛平度</td>
+                  <td>已纳入前30目录</td>
+                  <td>宏泰体系的精密铜管供货主体之一</td>
+                </tr>
+                <tr>
+                  <td>25</td>
+                  <td>佛山市华儒铜业有限公司</td>
+                  <td>华鸿体系关联实体</td>
+                  <td>广东佛山</td>
+                  <td>已纳入前30目录</td>
+                  <td>华鸿集团旗下铜加工实体之一</td>
+                </tr>
+                <tr>
+                  <td>26</td>
+                  <td>清远市华鸿铜业有限公司</td>
+                  <td>华鸿体系关联实体</td>
+                  <td>广东清远</td>
+                  <td>已纳入前30目录</td>
+                  <td>华鸿集团旗下铜加工实体之一</td>
+                </tr>
+                <tr>
+                  <td>27</td>
+                  <td>江西铜业集团有限公司</td>
+                  <td>上游协同 / 产业平台</td>
+                  <td>江西</td>
+                  <td>已纳入前30目录</td>
+                  <td>虽非单一铜管公司，但对龙昌体系与铜材供给有强影响</td>
+                </tr>
+                <tr>
+                  <td>28</td>
+                  <td>太仓铜材厂有限公司</td>
+                  <td>金龙体系关联实体</td>
+                  <td>江苏太仓</td>
+                  <td>已纳入前30目录</td>
+                  <td>金龙体系在长三角的关联加工实体</td>
+                </tr>
+                <tr>
+                  <td>29</td>
+                  <td>新乡金乡精密管件有限公司</td>
+                  <td>金龙体系关联实体</td>
+                  <td>河南新乡</td>
+                  <td>已纳入前30目录</td>
+                  <td>金龙历史体系中的精密管件供货实体</td>
+                </tr>
+                <tr>
+                  <td>30</td>
+                  <td>无锡金龙川村精管有限公司</td>
+                  <td>金龙体系关联实体</td>
+                  <td>江苏无锡</td>
+                  <td>已纳入前30目录</td>
+                  <td>金龙历史体系中的精管供货实体</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="section-head">
+          <div>
+            <div class="section-title"><h2>数据来源与口径提示</h2></div>
+            <p class="section-intro">行业应用细分中，“空调 78%”和“家电制冷 90%+”属于公开资料明确口径；更细的二级应用吨位为采购分析估算，适合用于市场判断，不适合作为审计口径。</p>
+          </div>
+        </div>
+        <ol class="sources">
+          <li>华经产业研究院，《2025年中国铜管行业供需现状及前景展望》<br><a href="https://www.huaon.com/channel/trend/1058806.html">https://www.huaon.com/channel/trend/1058806.html</a></li>
+          <li>中证网，《海亮股份：2024年营业收入873.87亿元 销量突破百万吨》<br><a href="https://www.cs.com.cn/ssgs/gsxw/202504/t20250426_6488208.html">https://www.cs.com.cn/ssgs/gsxw/202504/t20250426_6488208.html</a></li>
+          <li>海亮股份官网，公司概况<br><a href="https://www.hailiangstock.com/">https://www.hailiangstock.com/</a></li>
+          <li>每日经济新闻，海亮股份投资者互动信息<br><a href="https://www.nbd.com.cn/articles/2025-04-08/3821936.html">https://www.nbd.com.cn/articles/2025-04-08/3821936.html</a></li>
+          <li>金龙精密铜管集团官网，公司介绍<br><a href="https://www.gdcopper.com/Webs/SinglePage.php?id=76">https://www.gdcopper.com/Webs/SinglePage.php?id=76</a></li>
+          <li>金龙集团官网，2024 中国企业 500 强相关新闻<br><a href="https://www.gdcopper.com/Webs/show.php?id=166">https://www.gdcopper.com/Webs/show.php?id=166</a></li>
+          <li>金田集团/金田股份官网，公司概况<br><a href="https://www.jtgroup.com.cn/about">https://www.jtgroup.com.cn/about</a></li>
+          <li>界面新闻，金田股份泰国 8 万吨精密铜管项目公告<br><a href="https://www.jiemian.com/article/10768697.html">https://www.jiemian.com/article/10768697.html</a></li>
+          <li>金田产品官网，泰国基地奠基及项目说明<br><a href="https://www.jtcopper.com/jtdt/29509">https://www.jtcopper.com/jtdt/29509</a></li>
+          <li>安泰科/新浪财经，《铜管加工行业竞争加剧 企业盈利能力下降》<br><a href="https://finance.sina.com.cn/roll/2024-09-20/doc-incpvawm0700699.shtml">https://finance.sina.com.cn/roll/2024-09-20/doc-incpvawm0700699.shtml</a></li>
+          <li>上海有色网（SMM），《2024年度SMM优质“金管家”供应商十强揭晓》<br><a href="https://news.smm.cn/gonggao/102724076">https://news.smm.cn/gonggao/102724076</a></li>
+          <li>中国品牌网，空调铜管品牌榜 / 十大品牌排名<br><a href="https://mip.chinapp.com/brand/11620">https://mip.chinapp.com/brand/11620</a></li>
+          <li>精艺股份官网，铜加工业务<br><a href="https://www.jingyimetal.com/tong.html">https://www.jingyimetal.com/tong.html</a></li>
+          <li>精艺股份官网，旗下产业与基地介绍<br><a href="https://www.jingyimetal.com/qing.html">https://www.jingyimetal.com/qing.html</a></li>
+          <li>精艺股份官网，公司简介<br><a href="https://www.jingyimetal.com/about.html">https://www.jingyimetal.com/about.html</a></li>
+          <li>精艺股份 2024 年年度报告（新浪财经公告镜像）<br><a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11011739&stockid=002295">https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11011739&stockid=002295</a></li>
+          <li>中国有色金属加工工业协会，精艺股份调研信息<br><a href="https://www.cnfa.net.cn/institute/show-2772.aspx">https://www.cnfa.net.cn/institute/show-2772.aspx</a></li>
+          <li>中国有色金属加工工业协会，桂林漓佳金属有限责任公司介绍<br><a href="https://www.cnfa.net.cn/news/show-1538.aspx">https://www.cnfa.net.cn/news/show-1538.aspx</a></li>
+          <li>河南七星铜业有限公司官网<br><a href="https://www.hnqxty.com/">https://www.hnqxty.com/</a></li>
+          <li>宁波金田铜管有限公司官网<br><a href="https://www.jtcopper.com/branch/tong-guan">https://www.jtcopper.com/branch/tong-guan</a></li>
+          <li>国家大学生就业服务平台 / BOSS 直聘，江苏兴荣铜业有限公司介绍<br><a href="https://www.ncss.cn/student/jobs/YQndvMjLj5B3Up7Wpuciqc/corp.html">https://www.ncss.cn/student/jobs/YQndvMjLj5B3Up7Wpuciqc/corp.html</a></li>
+          <li>重庆产学研，重庆龙煜精密铜管有限公司介绍<br><a href="https://www.cqcxy.cn/qiyehuiyuan/1891.html">https://www.cqcxy.cn/qiyehuiyuan/1891.html</a></li>
+          <li>南昌发布/新浪财经，江西江铜龙昌精密铜管报道<br><a href="https://finance.sina.com.cn/wm/2024-03-25/doc-inapnwez0125591.shtml">https://finance.sina.com.cn/wm/2024-03-25/doc-inapnwez0125591.shtml</a></li>
+          <li>金融界/证券之星，江西江铜龙昌股权转让信息<br><a href="https://finance.stockstar.com/IG2024061200011689.shtml">https://finance.stockstar.com/IG2024061200011689.shtml</a></li>
+          <li>青岛宏泰官网，公司介绍<br><a href="https://www.hongtai-copper.com/about-us.html">https://www.hongtai-copper.com/about-us.html</a></li>
+          <li>青岛宏泰精密铜管官网，公司介绍<br><a href="https://www.chinahongtaijingmi.cn/company.html">https://www.chinahongtaijingmi.cn/company.html</a></li>
+          <li>广东精艺金属股份有限公司官网，顺德精艺万希 / 芜湖精艺铜业介绍<br><a href="https://www.jingyimetal.com/qing/78yuZCzvx-A.html">https://www.jingyimetal.com/qing/78yuZCzvx-A.html</a></li>
+        </ol>
+      </section>
+    </main>
+
+    <div class="footer">可继续扩展为打印版、董事会汇报版，或增加企业 Logo、地图分布和更完整的供应商打分模块。</div>
+  </div>
+
+  <script>
+    const navLinks = [...document.querySelectorAll("#nav a")];
+    const sections = [...document.querySelectorAll("section[id]")];
+    const jumpButtons = document.querySelectorAll("[data-jump]");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const supplierCards = [...document.querySelectorAll(".supplier-card")];
+    const supplierSearch = document.getElementById("supplierSearch");
+    const fills = document.querySelectorAll(".fill");
+
+    jumpButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = document.querySelector(button.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const group = button.closest(".section");
+        const buttons = group.querySelectorAll(".tab-btn");
+        const panels = group.querySelectorAll(".tab-panel");
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+        panels.forEach((panel) => panel.classList.toggle("active", panel.id === button.dataset.tab));
+      });
+    });
+
+    supplierCards.forEach((card) => {
+      const toggle = card.querySelector(".swot-toggle");
+      toggle.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+
+    let activeFilter = "all";
+
+    function applySupplierFilters() {
+      const keyword = (supplierSearch.value || "").trim().toLowerCase();
+      supplierCards.forEach((card) => {
+        const name = card.dataset.name.toLowerCase();
+        const types = card.dataset.type.toLowerCase().split(" ");
+        const matchesFilter = activeFilter === "all" || types.includes(activeFilter);
+        const matchesKeyword = !keyword || name.includes(keyword);
+        card.classList.toggle("supplier-hidden", !(matchesFilter && matchesKeyword));
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+        applySupplierFilters();
+      });
+    });
+
+    supplierSearch.addEventListener("input", applySupplierFilters);
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    const fillObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.style.width = entry.target.dataset.width + "%";
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.3 });
+
+    fills.forEach((fill) => fillObserver.observe(fill));
+  </script>
+</body>
+</html>
